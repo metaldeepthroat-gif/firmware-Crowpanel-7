@@ -16,7 +16,7 @@
 #define DAC_I2S_WS 11
 #define DAC_I2S_DOUT 12
 #define DAC_I2S_MCLK 8 // don't use GPIO0 because it's assigned to LoRa or button
-#else
+#elif !defined(CROW_STC8)
 #define PIN_BUZZER 8
 #endif
 
@@ -72,7 +72,11 @@
 #define SENSOR_POWER_ON LOW
 #else
 // 4.3", 5.0", 7.0"
+#ifdef CROW_STC8_LORA_CS
+#define LORA_CS CROW_STC8_LORA_CS
+#else
 #define LORA_CS 0
+#endif
 #define LORA_SCK 5
 #define LORA_MISO 4
 #define LORA_MOSI 6
